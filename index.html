@@ -3,7 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wedding Invitation</title>
+    <title>Kiran &amp; Sagar | Wedding Invitation</title>
+
+    <!-- Circular KS SVG Favicon (no external image needed) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='56' fill='%234A0716' stroke='%23E2C066' stroke-width='4'/%3E%3Ccircle cx='60' cy='60' r='48' fill='none' stroke='%23F3DF9C' stroke-width='1.5' stroke-dasharray='4 4'/%3E%3Ctext x='60' y='74' text-anchor='middle' font-family='Georgia, serif' font-size='44' font-weight='700' fill='%23F3DF9C' letter-spacing='2'%3EKS%3C/text%3E%3C/svg%3E" />
+
+    <!-- Open Graph / WhatsApp Link Preview (text + URL, no photo required) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="KS Wedding Invitation" />
+    <meta property="og:description" content="Kiran &amp; Sagar • 12 February 2027 • Radhakrishna Lawns And Resort, Bhusawal" />
+    <meta property="og:site_name" content="KS Wedding Invitation" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="KS Wedding Invitation" />
+    <meta name="twitter:description" content="Kiran &amp; Sagar • 12 February 2027 • Radhakrishna Lawns And Resort, Bhusawal" />
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cormorant Garamond, Great Vibes, and Inter -->
@@ -201,12 +214,6 @@
     <!-- HERO SECTION                                                         -->
     <!-- =================================================================== -->
     <header class="relative min-h-[100dvh] flex flex-col items-center justify-center text-center px-4 sm:px-6 py-12 sm:py-16 bg-royal-pattern text-cream-50 overflow-hidden">
-        <!-- Couple Photo Full-Bleed Background -->
-        <img id="heroBgPhoto"
-             src="couple-photo.jpg"
-             alt="Kiran and Sagar"
-             class="absolute inset-0 w-full h-full object-cover object-[75%_20%] sm:object-center opacity-45 pointer-events-none select-none transition-all duration-500"
-             onerror="this.style.display='none';" />
         <!-- Royal Maroon Gradient Overlay for Text Readability -->
         <div class="absolute inset-0 bg-gradient-to-b from-maroon-950/75 via-maroon-900/55 to-maroon-950/85 pointer-events-none"></div>
 
@@ -436,9 +443,6 @@
             // or replace with a direct public MP3 audio URL
             musicUrl: 'vatevari-mogra.mp3',
 
-            // Place your couple photo ('couple-photo.jpg') in the same folder as index.html
-            couplePhotoUrl: 'couple-photo.jpg',
-
             invocation: '|| Shree Ganeshay Namah ||',
             greeting: 'Together with our families, we joyfully invite you to celebrate the wedding of',
             hashtag: '#SagarWedsKiran',
@@ -523,12 +527,6 @@
             document.getElementById('warmlyInvitedBy').textContent = WEDDING_CONFIG.warmlyInvitedBy;
             document.getElementById('footerNames').textContent = `${WEDDING_CONFIG.bride.firstName} & ${WEDDING_CONFIG.groom.firstName}`;
             document.getElementById('footerHashtag').textContent = WEDDING_CONFIG.hashtag;
-
-            // Couple Photo (Hero Background)
-            const photoEl = document.getElementById('heroBgPhoto');
-            if (photoEl && WEDDING_CONFIG.couplePhotoUrl) {
-                photoEl.src = WEDDING_CONFIG.couplePhotoUrl;
-            }
 
             // Common Venue
             document.getElementById('commonVenueName').textContent = WEDDING_CONFIG.commonVenue.name;
