@@ -5,17 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kiran &amp; Sagar | Wedding Invitation</title>
 
-    <!-- Circular KS SVG Favicon (no external image needed) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='56' fill='%234A0716' stroke='%23E2C066' stroke-width='4'/%3E%3Ccircle cx='60' cy='60' r='48' fill='none' stroke='%23F3DF9C' stroke-width='1.5' stroke-dasharray='4 4'/%3E%3Ctext x='60' y='74' text-anchor='middle' font-family='Georgia, serif' font-size='44' font-weight='700' fill='%23F3DF9C' letter-spacing='2'%3EKS%3C/text%3E%3C/svg%3E" />
+    <!-- Circular K & S SVG Favicon (matches the opening curtain crest) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Ccircle cx='80' cy='80' r='74' fill='%2332030D'/%3E%3Ccircle cx='80' cy='80' r='62' fill='none' stroke='%23E2C066' stroke-width='3.5'/%3E%3Ccircle cx='80' cy='80' r='53' fill='none' stroke='%23F3DF9C' stroke-width='1.5' stroke-dasharray='4 4'/%3E%3Cpolygon points='80,12 88,20 80,28 72,20' fill='%23F3DF9C'/%3E%3Cpolygon points='80,132 88,140 80,148 72,140' fill='%23F3DF9C'/%3E%3Ctext x='80' y='92' text-anchor='middle' font-family='Georgia, serif' fill='%23F3DF9C'%3E%3Ctspan font-size='40' font-weight='600'%3EK%3C/tspan%3E%3Ctspan font-size='26' font-style='italic' dx='4' dy='-2'%3E%26amp;%3C/tspan%3E%3Ctspan font-size='40' font-weight='600' dx='4' dy='2'%3ES%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
 
-    <!-- Open Graph / WhatsApp Link Preview (text + URL, no photo required) -->
+    <!-- Open Graph / WhatsApp Link Preview -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="KS Wedding Invitation" />
-    <meta property="og:description" content="Kiran &amp; Sagar • 12 February 2027 • Radhakrishna Lawns And Resort, Bhusawal" />
-    <meta property="og:site_name" content="KS Wedding Invitation" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="KS Wedding Invitation" />
-    <meta name="twitter:description" content="Kiran &amp; Sagar • 12 February 2027 • Radhakrishna Lawns And Resort, Bhusawal" />
+    <meta property="og:title" content="Our Wedding Invitation" />
+    <meta property="og:description" content="You are invited to be a part of our special day" />
+    <meta property="og:url" content="https://ks-wedding-two.vercel.app/" />
+    <meta property="og:image" content="https://ks-wedding-two.vercel.app/og-image.png" />
+    <meta property="og:site_name" content="K &amp; S Wedding Invitation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Our Wedding Invitation" />
+    <meta name="twitter:description" content="You are invited to be a part of our special day" />
+    <meta name="twitter:image" content="https://ks-wedding-two.vercel.app/og-image.png" />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -214,6 +217,13 @@
     <!-- HERO SECTION                                                         -->
     <!-- =================================================================== -->
     <header class="relative min-h-[100dvh] flex flex-col items-center justify-center text-center px-4 sm:px-6 py-12 sm:py-16 bg-royal-pattern text-cream-50 overflow-hidden">
+        <!-- Couple Background Photo (loaded from couple-photo.jpg in the same folder) -->
+        <img id="heroBgImage"
+             src="couple-photo.jpg"
+             alt="Kiran and Sagar"
+             class="absolute inset-0 w-full h-full object-cover object-center opacity-40 pointer-events-none"
+             onerror="this.style.display='none'" />
+
         <!-- Royal Maroon Gradient Overlay for Text Readability -->
         <div class="absolute inset-0 bg-gradient-to-b from-maroon-950/75 via-maroon-900/55 to-maroon-950/85 pointer-events-none"></div>
 
