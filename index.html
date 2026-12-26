@@ -679,80 +679,29 @@
             interactionEvents.forEach(evt => {
                 document.addEventListener(evt, startOnFirstInteraction, { capture: true, passive: true });
             });
-        }
 
-        function initCopyHashtag() {
-            const btn = document.getElementById('copyHashtagBtn');
-            const feedback = document.getElementById('copyFeedback');
-            if (!btn) return;
-
-            btn.addEventListener('click', () => {
-                const tag = WEDDING_CONFIG.hashtag || '#SagarWedsKiran';
-                const tempInput = document.createElement('input');
-                tempInput.value = tag;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                try {
-                    document.execCommand('copy');
-                    if (feedback) feedback.textContent = `Copied ${tag}`;
-                } catch (e) {
-                    if (feedback) feedback.textContent = tag;
-                }
-                document.body.removeChild(tempInput);
-                setTimeout(() => {
-                    if (feedback) feedback.textContent = '';
-                }, 2200);
-            });
-        }
-
-        // Tap-to-Open Front Page Overlay (Unlocks & starts music immediately on tap)
-        function initTapToOpen() {
-            const overlay = document.getElementById('tapToOpenOverlay');
-            const audio = document.getElementById('bg-music');
-            if (!overlay) return;
-
-            // Always start at the top (Hero / first page) and prevent browser scroll restoration
-            if ('scrollRestoration' in history) {
-                history.scrollRestoration = 'manual';
-            }
-            window.scrollTo(0, 0);
-
-            // Lock background scroll while front page is visible
-            document.body.style.overflow = 'hidden';
-
-            let opened = false;
-            const openInvitation = () => {
-                if (opened) return;
-                opened = true;
-
-                // Ensure the user always lands on the first page (Hero section)
-                window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-
-                // Start background music immediately inside user gesture
-                if (audio) {
+            // 3. Pause music automatically when tab is hidden, browser is minimized, or phone is locked
+            let pausedByVisibility = false;
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    if (!audio.paused) {
+                        pausedByVisibility = true;
+                        audio.pause();
+                        updateMusicUI(false);
+                    }
+                } else if (pausedByVisibility) {
+                    pausedByVisibility = false;
                     audio.play()
-                        .then(() => {
-                            hasAttemptedAutoPlay = true;
-                            updateMusicUI(true);
-                        })
-                        .catch(() => {
-                            updateMusicUI(false);
-                        });
+                        .then(() => updateMusicUI(true))
+                        .catch(() => updateMusicUI(false));
                 }
-                // Part the curtains smoothly and unlock scroll
-                overlay.classList.add('curtain-open');
-                overlay.style.pointerEvents = 'none';
-                document.body.style.overflow = '';
-                setTimeout(() => {
-                    overlay.style.display = 'none';
-                }, 1300);
-            };
+            });
 
-            overlay.addEventListener('click', openInvitation);
-            overlay.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openInvitation();
+            // Extra safeguard for mobile browsers (iOS Safari / Android Chrome)
+            window.addEventListener('pagehide', () => {
+                if (!audio.paused) {
+                    audio.pause();
+                    updateMusicUI(false);
                 }
             });
         }
@@ -939,6 +888,63 @@
             }
 
             animate();
+        }
+
+        // Copy Wedding Hashtag Button (uses execCommand for iframe compatibility)
+        function initCopyHashtag() {
+            const btn = document.getElementById('copyHashtagBtn');
+            const feedback = document.getElementById('copyFeedback');
+            if (!btn) return;
+
+            btn.addEventListener('click', () => {
+                const text = WEDDING_CONFIG.hashtag || '#SagarWedsKiran';
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'absolute';
+                tempInput.style.left = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+
+                try {
+                    document.execCommand('copy');
+                    if (feedback) feedback.textContent = 'Hashtag copied!';
+                } catch (err) {
+                    if (feedback) feedback.textContent = 'Could not copy hashtag.';
+                } finally {
+                    document.body.removeChild(tempInput);
+                }
+
+                if (feedback) {
+                    setTimeout(() => {
+                        feedback.textContent = '';
+                    }, 2200);
+                }
+            });
+        }
+
+        // Royal Curtain "Tap to Open" Overlay
+        function initTapToOpen() {
+            const overlay = document.getElementById('tapToOpenOverlay');
+            if (!overlay) return;
+
+            let isOpened = false;
+            const openInvitation = () => {
+                if (isOpened) return;
+                isOpened = true;
+                overlay.classList.add('curtain-open');
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 1250);
+            };
+
+            overlay.addEventListener('click', openInvitation);
+            overlay.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openInvitation();
+                }
+            });
         }
 
         // Initialize Everything
