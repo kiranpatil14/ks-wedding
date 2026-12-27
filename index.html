@@ -24,6 +24,8 @@
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Material Symbols (Material Icons) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24..48,400,1,0" />
     <!-- Google Fonts: Cormorant Garamond, Great Vibes, and Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -548,6 +550,29 @@
 
         function renderEvents() {
             const container = document.getElementById('eventsContainer');
+            const getEventIllustration = (title) => {
+                const lower = title.toLowerCase();
+                let imgSrc = 'reception.png';
+                let label = 'Reception illustration';
+
+                if (lower.includes('haldi')) {
+                    imgSrc = 'haldi.png';
+                    label = 'Haldi illustration';
+                } else if (lower.includes('sangeet')) {
+                    imgSrc = 'sangeet.png';
+                    label = 'Sangeet illustration';
+                } else if (lower.includes('wedding')) {
+                    imgSrc = 'wedding.png';
+                    label = 'Wedding illustration';
+                }
+
+                return `
+                    <div class="w-20 h-16 sm:w-28 sm:h-20 flex items-center justify-center">
+                        <img src="${imgSrc}" alt="${label}"
+                             class="w-full h-full object-contain mix-blend-multiply" />
+                    </div>`;
+            };
+
             container.innerHTML = WEDDING_CONFIG.events.map((ev, index) => {
                 const isEven = index % 2 === 0;
                 return `
@@ -562,13 +587,17 @@
                     </div>
 
                     <!-- Event Card -->
-                    <div class="w-full sm:w-[45%] ornate-card bg-cream-100/75 rounded-2xl p-4 sm:p-7 hover:-translate-y-1 transition duration-300 text-left">
-                        <div class="mb-1.5">
+                    <div class="w-full sm:w-[45%] ornate-card bg-cream-100/75 rounded-2xl p-4 sm:p-7 hover:-translate-y-1 transition duration-300 text-left flex items-center justify-between gap-4">
+                        <div class="min-w-0">
                             <h3 class="font-serif text-xl sm:text-3xl font-bold text-maroon-900 leading-tight">${ev.title}</h3>
-                            ${ev.marathiTitle ? `<p class="text-xs sm:text-sm text-maroon-800/80 font-medium mt-0.5">${ev.marathiTitle}</p>` : ''}
+                            ${ev.marathiTitle ? `<p class="text-xs sm:text-sm text-maroon-800/80 font-medium mt-0.5 mb-2">${ev.marathiTitle}</p>` : '<div class="mb-2"></div>'}
+                            <p class="text-gold-600 font-semibold text-xs sm:text-sm tracking-wide uppercase mb-0.5">${ev.date}</p>
+                            ${ev.time ? `<p class="text-maroon-800 font-medium text-xs sm:text-sm">${ev.time}</p>` : ''}
                         </div>
-                        <p class="text-gold-600 font-semibold text-xs sm:text-sm tracking-wide uppercase mb-0.5">${ev.date}</p>
-                        ${ev.time ? `<p class="text-maroon-800 font-medium text-xs sm:text-sm">${ev.time}</p>` : ''}
+                        <!-- Right-side Event Illustration Badge -->
+                        <div class="shrink-0 drop-shadow-sm">
+                            ${getEventIllustration(ev.title)}
+                        </div>
                     </div>
                 </div>
                 `;
